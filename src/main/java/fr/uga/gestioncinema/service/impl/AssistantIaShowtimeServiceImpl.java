@@ -18,8 +18,8 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Java tool for step 3. The model will see only the name, the description,
- * and the date parameter. This service is not wired to ChatClient yet.
+ * Java tool for step 3. The model sees only the name, the description,
+ * and the date parameter. cinema-api executes this method and reads Postgres.
  */
 @Service
 @RequiredArgsConstructor

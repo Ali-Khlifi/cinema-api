@@ -1,0 +1,27 @@
+info:
+  name: ask-showtimes
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/api/assistant/ask"
+  headers:
+    - name: Authorization
+      value: "Bearer {{access_token}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "question": "Quels films sont projetés aujourd'hui, avec l'heure et la salle ?"
+      }
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

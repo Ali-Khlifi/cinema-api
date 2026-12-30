@@ -49,8 +49,8 @@ Réponse : `{ "answer": "..." }`
 └──────────────────────┘
 ```
 
-À l’étape 2, `cinema-api` n’appelle pas Postgres.  
-À l’étape 3, un tool lira les séances, puis OpenAI rédigera avec ces lignes.
+À l’étape 2, `cinema-api` n’appelait pas Postgres.  
+À l’étape 3, `AssistantIaShowtimeService` lit les séances, puis OpenAI rédige avec ces lignes.
 
 ---
 
@@ -61,7 +61,8 @@ La collection se suffit à elle-même.
 ```
 Assistant-API
 ├── 1. user-connexion     → Keycloak, récupère le JWT
-└── 2. ask                → POST /api/assistant/ask
+├── 2. ask                → question sans horaires
+└── 3. ask-showtimes      → question sur les séances du jour
 ```
 
 Variables de l’environnement `dev` :
@@ -171,13 +172,13 @@ OpenAI
                          └─ Utilisateur lit answer
 ```
 
-Limite actuelle : pour « quels films aujourd’hui ? », le modèle n’a pas les séances. Il peut inventer un horaire.
+À l’étape 2, pour « quels films aujourd’hui ? », le modèle n’avait pas les séances.
 
 ---
 
 ## Parcours — étape 3
 
-Pas encore codée. Le modèle demande. `cinema-api` lit la base. Le modèle rédige avec le résultat. Lecture seulement.
+Le modèle demande. `cinema-api` lit la base. Le modèle rédige avec le résultat. Lecture seulement.
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐

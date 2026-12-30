@@ -1,0 +1,27 @@
+info:
+  name: ask
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/api/assistant/ask"
+  headers:
+    - name: Authorization
+      value: "Bearer {{access_token}}"
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "question": "Explique en une phrase ce qu'est une séance de cinéma."
+      }
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -12,6 +12,8 @@ collections:
     path: "collections/HealthCheck-API"
   - name: "TMDB-API"
     path: "collections/TMDB-API"
+  - name: "Assistant-API"
+    path: "collections/Assistant-API"
 
 specs:
 

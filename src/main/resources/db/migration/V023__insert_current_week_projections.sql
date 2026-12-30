@@ -1,4 +1,3 @@
--- Practice week for the cinema assistant: 2026-12-28 to 2027-01-03.
 -- Old 2023 projections stay in place because reservations may reference them.
 -- Films 5 to 12 come from the TMDB import and already have a real description.
 

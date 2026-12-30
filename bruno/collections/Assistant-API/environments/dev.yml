@@ -3,6 +3,9 @@ variables:
   - name: base_url
     value: http://localhost:8082
     description: ""
+  - name: base_keycloak_url
+    value: http://localhost:8088
+    description: ""
   - name: access_token
     value: ""
-    description: "Jeton seul. L'en-tête envoyé est Authorization: Bearer suivi de cette valeur."
+    description: "Rempli automatiquement par user-connexion. Ne pas coller de jeton ici."

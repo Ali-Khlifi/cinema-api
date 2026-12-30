@@ -1,0 +1,35 @@
+info:
+  name: user-connexion
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_keycloak_url}}/realms/cinemas-app/protocol/openid-connect/token"
+  body:
+    type: form-urlencoded
+    data:
+      - name: grant_type
+        value: password
+      - name: client_id
+        value: cinemas-app-client
+      - name: username
+        value: alikhlifi.kh@gmail.com
+      - name: password
+        value: "{{process.env.KEYCLOAK_PASSWORD}}"
+  auth: none
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.body && res.body.access_token) {
+          bru.setVar("access_token", res.body.access_token);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

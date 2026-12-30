@@ -1,0 +1,47 @@
+# Assistant IA API - Cinema Management System
+# Defines the endpoint that receives a question and returns the model answer
+
+openapi: 3.0.0
+info:
+  description: 'Assistant IA API for Cinema Management'
+  title: 'Assistant IA API'
+  version: '0.0.1'
+paths:
+  /assistant/ask:
+    post:
+      tags:
+        - AssistantIa
+      summary: 'Ask the cinema assistant'
+      operationId: ask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssistantIaAskOpenApiModel'
+      responses:
+        '200':
+          description: 'OK'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssistantIaAnswerOpenApiModel'
+        '401':
+          description: 'UNAUTHORIZED'
+
+components:
+  schemas:
+    AssistantIaAskOpenApiModel:
+      type: object
+      required:
+        - question
+      properties:
+        question:
+          type: string
+    AssistantIaAnswerOpenApiModel:
+      type: object
+      required:
+        - answer
+      properties:
+        answer:
+          type: string

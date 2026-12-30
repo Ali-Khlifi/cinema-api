@@ -524,6 +524,15 @@
                             </importMappings>
                         </configuration>
                     </execution>
+                    <execution>
+                        <id>assistantIa</id>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <inputSpec>${apifile}/assistantIa.yaml</inputSpec>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
         </plugins>

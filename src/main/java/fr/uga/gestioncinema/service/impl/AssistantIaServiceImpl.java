@@ -1,5 +1,6 @@
-package fr.uga.gestioncinema.service;
+package fr.uga.gestioncinema.service.impl;
 
+import fr.uga.gestioncinema.service.AssistantIaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
@@ -10,16 +11,17 @@ import org.springframework.stereotype.Service;
  * No cinema service is called here. The model cannot see the database yet.
  */
 @Service
-public class AssistantService {
+public class AssistantIaServiceImpl implements AssistantIaService {
 
-    private static final Logger log = LoggerFactory.getLogger(AssistantService.class);
+    private static final Logger log = LoggerFactory.getLogger(AssistantIaServiceImpl.class);
 
     private final ChatClient chatClient;
 
-    public AssistantService(ChatClient.Builder chatClientBuilder) {
+    public AssistantIaServiceImpl(ChatClient.Builder chatClientBuilder) {
         this.chatClient = chatClientBuilder.build();
     }
 
+    @Override
     public String ask(String question) {
         log.info("Assistant question received, length={}", question.length());
         String answer = chatClient.prompt()

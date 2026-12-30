@@ -31,8 +31,8 @@ Réponse : `{ "answer": "..." }`
 ┌──────────────────────┐         ┌──────────────────────┐
 │  cinema-api          │────────►│  OpenAI              │
 │  Spring Security     │         │  gpt-5.4-mini        │
-│  AssistantController │◄────────│                      │
-│  AssistantService    │         └──────────────────────┘
+│  AssistantIaController│◄───────│                      │
+│  AssistantIaService   │         └──────────────────────┘
 │  ChatClient          │
 └──────────┬───────────┘
            │
@@ -135,16 +135,16 @@ Spring Security
     │
     ├─ jeton absent ou invalide → 401, stop
     │
-    └─ jeton valide → AssistantController
+    └─ jeton valide → AssistantIaController
 
 
 ┌────────────────────────────────────────────────────────────────────┐
 │  ÉTAPE 5 : L’API APPELLE LE MODÈLE                                │
 └────────────────────────────────────────────────────────────────────┘
 
-AssistantController
+AssistantIaController
     │
-    └─ AssistantService
+    └─ AssistantIaService
            │
            └─ ChatClient (Spring AI)
                   │
